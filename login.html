@@ -77,7 +77,9 @@
 
       msg.textContent = res.message || (res.ok ? "Verified! Redirecting..." : "Invalid credentials.");
       if (res.ok) {
-        setTimeout(() => { window.location.href = "./index.html"; }, 600);
+          localStorage.setItem("pinova_user_email", email);
+  localStorage.setItem("pinova_logged_in", "true");
+setTimeout(() => { window.location.href = "./index.html"; }, 600);
       }
     });
   </script>
