@@ -1,13 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Social</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINOVA — Discover & Create</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181d;
+      --surface-hover: #222229;
+      --border: #2a2a33;
+      --text: #f4f4f6;
+      --muted: #9a9aa6;
+      --accent: #ff4d6d;
+      --accent-2: #7b61ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 15, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    }
+    .brand {
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .search-box {
+      flex: 1; max-width: 440px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 9px 16px; color: var(--text);
+      font-size: 14px; outline: none; transition: 0.2s;
+    }
+    .search-box:focus { border-color: var(--accent-2); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      color: var(--text); background: var(--surface); cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { background: var(--surface-hover); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none; color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    /* Category Pills */
+    .categories {
+      display: flex; gap: 8px; padding: 14px 20px;
+      overflow-x: auto; max-width: 1200px; margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .pill.active, .pill:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* Masonry Grid */
+    main { max-width: 1200px; margin: 0 auto; padding: 8px 20px 60px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #3e3e4c; }
+    .card-media {
+      position: relative; height: 240px; display: flex; align-items: flex-end;
+      padding: 14px; font-weight: 700; font-size: 15px; color: #fff;
+    }
+    .save-btn {
+      position: absolute; top: 12px; right: 12px;
+      padding: 6px 12px; border-radius: 999px; border: none;
+      background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 12px; font-weight: 600;
+      cursor: pointer; backdrop-filter: blur(6px); transition: 0.2s;
+    }
+    .save-btn.saved { background: var(--accent); }
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--muted);
+    }
+    .author { display: flex; align-items: center; gap: 8px; }
+    .avatar {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff;
+    }
+    .like-btn {
+      background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 4px;
+    }
+    .like-btn.liked { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; }
+      .search-box { order: 3; max-width: 100%; width: 100%; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to Project Social</h1>
-  <p>Instagram meets Pinterest.</p>
-</body>
-</html>
+
+  <header>
+    <a href="./index.html" class="brand">PINOVA</a>
+    <input type="search" id="searchInput" class="search-box" placeholder="Search posters, UI, art, ideas..." />
+    <div class="nav-actions">
+      <a href="./login.html" class="btn">Log in</a>
+      <a href="./login.html" class="btn btn-primary">Sign up</a>
+    </div>
+  </header>
+
+  <nav class="categories" id="categoryBar">
+    <button class="pill active" data-cat="All">All</button>
+    <button class="pill" data-cat="Design">Design</button>
+    <button class="pill" data-cat="Photography">Photography</button>
+    <button class="pill" data-cat="Art">Art</button>
+    <button class="pill" data-cat="UI/UX">UI/UX</button>
+    <button class="pill" data-cat="Motion">Motion</button>
+  </nav>
+
+  <main>
+    <section class="grid" id="feedGrid"></section>
+  </main>
+
+  <script>
+    const posts = [
+      { id: 1, title: "Neon Cyberpunk City Concept", author: "pinova.studio", initials: "PS", cat: "Art", likes: 128, bg: "linear-gradient(135deg, #0f2027, #2c5364, #ff4d6d)" },
+      { id: 2, title: "Minimal Product Packaging Poster", author: "craft.lab", initials: "CL", cat: "Design", likes: 94, bg: "linear-gradient(135deg, #232526, #414345, #7b61ff)" },
+      { id: 3, title: "Cinematic Golden Hour Portrait", author: "lens.vibe", initials: "LV", cat: "Photography", likes: 215, bg: "linear-gradient(135deg, #f12711, #f5af19)" },
+      { id: 4, title: "Dark Mode Mobile App Dashboard", author: "ui.nova", initials: "UN", cat: "UI/UX", likes: 176, bg: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)" },
+      { id: 5, title: "Abstract 3D Motion Frame", author: "render.x", initials: "RX", cat: "Motion", likes: 89, bg: "linear-gradient(135deg,

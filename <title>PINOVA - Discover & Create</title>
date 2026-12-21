@@ -1,0 +1,1278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>PINOVA — Discover Your World</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #e84b70;
+    --dark: #202027;
+    --muted: #92929b;
+    --bg: #faf9fb;
+    --white: #ffffff;
+    --border: #efedf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    height: 76px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    gap: 30px;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    min-width: 205px;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--dark);
+}
+
+.search-box {
+    flex: 1;
+    max-width: 650px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 17px;
+    background: #f5f4f6;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: .25s;
+}
+
+.search-box:focus-within {
+    border-color: var(--primary);
+    background: white;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 21px;
+    color: #555;
+    transition: .2s;
+}
+
+.icon-btn:hover {
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    background: #f8dce5;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 76px;
+    bottom: 0;
+    left: 0;
+    width: 225px;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 27px 15px;
+    z-index: 50;
+}
+
+.nav-label {
+    padding: 0 13px;
+    margin: 15px 0 12px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #aaa;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 15px;
+    margin-bottom: 5px;
+    border-radius: 12px;
+    color: #777;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-link .nav-icon {
+    font-size: 19px;
+    width: 23px;
+    text-align: center;
+}
+
+.nav-link:hover {
+    background: #fff2f5;
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: #fff0f3;
+    color: var(--primary);
+}
+
+.create-link {
+    margin-top: 20px;
+    background: var(--primary);
+    color: white;
+    justify-content: center;
+    box-shadow: 0 5px 15px #e84b7030;
+}
+
+.create-link:hover {
+    background: #d83c61;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 225px;
+    padding: 105px 38px 50px;
+    max-width: 1700px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.9px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.date-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* STORIES */
+
+.stories {
+    display: flex;
+    gap: 23px;
+    overflow-x: auto;
+    padding: 5px 0 24px;
+    scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar {
+    display: none;
+}
+
+.story {
+    min-width: 75px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.story-ring {
+    width: 68px;
+    height: 68px;
+    margin: auto auto 9px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg,#f9b04a,#ed4a77,#a74ed5);
+}
+
+.story-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.story.add .story-ring {
+    background: #f1eff2;
+    position: relative;
+}
+
+.story.add .story-ring::after {
+    content: "+";
+    position: absolute;
+    right: -2px;
+    bottom: -1px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.story p {
+    font-size: 11px;
+    color: #777;
+}
+
+/* FEED HEADER */
+
+.feed-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0 22px;
+}
+
+.feed-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.feed-heading span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CATEGORY FILTER */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 23px;
+    scrollbar-width: none;
+}
+
+.category {
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-radius: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.category:hover,
+.category.active {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+/* MASONRY FEED */
+
+.feed {
+    columns: 4 205px;
+    column-gap: 19px;
+}
+
+.post {
+    break-inside: avoid;
+    margin-bottom: 21px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #f1eff2;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #24202b12;
+}
+
+.post-image {
+    width: 100%;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+}
+
+.post-image img {
+    width: 100%;
+    display: block;
+    transition: transform .5s;
+}
+
+.post:hover .post-image img {
+    transform: scale(1.035);
+}
+
+.save-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: white;
+    color: var(--dark);
+    border: none;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: .2s;
+}
+
+.post:hover .save-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.save-btn.saved {
+    opacity: 1;
+    background: var(--primary);
+    color: white;
+}
+
+.post-details {
+    padding: 13px;
+}
+
+.post-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.post-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.mini-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 13px;
+    border-top: 1px solid #f4f2f4;
+    padding-top: 11px;
+}
+
+.action {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: #777;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action span {
+    font-size: 11px;
+}
+
+.action.liked {
+    color: var(--primary);
+}
+
+/* EMPTY STATE */
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+}
+
+/* CREATE MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #17141c99;
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 470px;
+    background: white;
+    border-radius: 20px;
+    padding: 27px;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+}
+
+.close-modal {
+    border: none;
+    background: #f4f2f4;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.upload-area {
+    border: 2px dashed #e5dfe5;
+    background: #fcfafc;
+    border-radius: 15px;
+    padding: 35px 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload-area .upload-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.upload-area img {
+    max-width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+    margin-top: 12px;
+}
+
+.caption-input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+}
+
+.publish-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 11px;
+    color: white;
+    background: var(--primary);
+    font-weight: 700;
+}
+
+.publish-btn:hover {
+    background: #d83c61;
+}
+
+/* MOBILE NAV */
+
+.mobile-nav {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .feed {
+        columns: 3 190px;
+    }
+
+    .logo {
+        min-width: 170px;
+    }
+}
+
+@media(max-width: 760px) {
+    .topbar {
+        height: 65px;
+        padding: 0 15px;
+        gap: 15px;
+    }
+
+    .logo {
+        min-width: auto;
+        font-size: 24px;
+    }
+
+    .top-actions {
+        gap: 12px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 90px 16px 90px;
+    }
+
+    .feed {
+        columns: 2 140px;
+        column-gap: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .date-label {
+        display: none;
+    }
+
+    .search-box {
+        height: 40px;
+        padding: 0 10px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 65px;
+        background: white;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 100;
+    }
+
+    .mobile-nav button {
+        border: none;
+        background: transparent;
+        font-size: 22px;
+        color: #777;
+    }
+
+    .mobile-nav button.active {
+        color: var(--primary);
+    }
+
+    .save-btn {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media(max-width: 380px) {
+    .top-actions .icon-btn {
+        display: none;
+    }
+
+    .feed {
+        columns: 2;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="topbar">
+
+    <a href="#" class="logo">PINOVA<span>.</span></a>
+
+    <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput"
+        type="search"
+        placeholder="Search inspiration...">
+    </div>
+
+    <div class="top-actions">
+        <button class="icon-btn" title="Notifications">♧</button>
+        <button class="icon-btn" title="Messages">✉</button>
+        <div class="avatar">P</div>
+    </div>
+
+</header>
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="nav-label">MENU</div>
+
+    <a href="#" class="nav-link active">
+        <span class="nav-icon">⌂</span> Home
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">⌕</span> Explore
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">♡</span> Following
+    </a>
+
+    <div class="nav-label">YOUR SPACE</div>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">▣</span> Saved
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">✉</span> Messages
+    </a>
+
+    <a href="#" class="nav-link">
+        <span class="nav-icon">♙</span> Profile
+    </a>
+
+    <div class="nav-label">CREATE</div>
+
+    <a href="#" class="nav-link create-link"
+       onclick="openModal(); return false;">
+        ＋ Create Post
+    </a>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <section class="welcome">
+        <div>
+            <h1>Discover Your World.</h1>
+            <p>Find inspiration. Share creativity. Connect with people.</p>
+        </div>
+
+        <div class="date-label">YOUR DAILY INSPIRATION ✦</div>
+    </section>
+
+
+    <!-- STORIES -->
+
+    <section class="stories">
+
+        <div class="story add" onclick="openModal()">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150">
+            </div>
+            <p>Your story</p>
+        </div>
+
+        <div class="story">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150">
+            </div>
+            <p>Alex</p>
+        </div>
+
+        <div class="story">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150">
+            </div>
+            <p>Sophia</p>
+        </div>
+
+        <div class="story">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150">
+            </div>
+            <p>Daniel</p>
+        </div>
+
+        <div class="story">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150">
+            </div>
+            <p>Emma</p>
+        </div>
+
+        <div class="story">
+            <div class="story-ring">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150">
+            </div>
+            <p>James</p>
+        </div>
+
+    </section>
+
+
+    <!-- FEED -->
+
+    <section class="feed-heading">
+        <h2>Explore Feed</h2>
+        <span>Discover what's trending ✦</span>
+    </section>
+
+
+    <!-- FILTERS -->
+
+    <section class="categories">
+
+        <button class="category active" data-category="All">For You</button>
+
+        <button class="category" data-category="Photography">Photography</button>
+
+        <button class="category" data-category="Art">Art & Design</button>
+
+        <button class="category" data-category="Travel">Travel</button>
+
+        <button class="category" data-category="Nature">Nature</button>
+
+        <button class="category" data-category="Architecture">Architecture</button>
+
+    </section>
+
+
+    <!-- POSTS -->
+
+    <section class="feed" id="feed">
+
+        <article class="post" data-category="Nature">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" alt="Beautiful landscape" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">The Beauty of Nature</h3>
+                <div class="post-user">
+                    <span>Alex Morgan</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>248</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Photography">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600" alt="Night sky" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Midnight Dreams</h3>
+                <div class="post-user">Sophia Williams</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>512</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Travel">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Travel photography" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Travel Beyond Limits</h3>
+                <div class="post-user">Daniel Smith</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>186</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Art">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=600" alt="Creative workspace" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Creative Workspace</h3>
+                <div class="post-user">Emma Wilson</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>320</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Nature">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Ocean" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Ocean Blue</h3>
+                <div class="post-user">James Carter</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>425</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Architecture">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=600" alt="Architecture" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Modern Architecture</h3>
+                <div class="post-user">Oliver Brown</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>198</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Photography">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600" alt="Forest" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Into The Forest</h3>
+                <div class="post-user">Mia Anderson</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>267</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="post" data-category="Art">
+            <div class="post-image">
+                <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600" alt="Abstract art" loading="lazy">
+                <button class="save-btn" onclick="toggleSave(this)">Save</button>
+            </div>
+            <div class="post-details">
+                <h3 class="post-title">Art Has No Limits</h3>
+                <div class="post-user">Noah Taylor</div>
+                <div class="post-actions">
+                    <button class="action" onclick="toggleLike(this)">♡ <span>380</span></button>
+                    <button class="action">♡ <span>Comment</span></button>
+                    <button class="action">↗</button>
+                </div>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="empty" id="empty">
+        <h2>No posts found</h2>
+        <p>Try another search or category.</p>
+    </div>
+
+</main>
+
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-nav">
+    <button class="active">⌂</button>
+    <button>⌕</button>
+    <button onclick="openModal()">＋</button>
+    <button>♡</button>
+    <button>♙</button>
+</nav>
+
+
+<!-- CREATE POST MODAL -->
+
+<div class="modal" id="createModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Create a Post</h2>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+
+        <label class="upload-area" for="imageInput">
+            <div class="upload-icon">☁</div>
+            <strong>Upload your inspiration</strong>
+            <p>Choose an image from your device</p>
+            <img id="preview" style="display:none;" alt="Image preview">
+        </label>
+
+        <input type="file" id="imageInput"
+        accept="image/*" hidden>
+
+        <input type="text" id="caption"
+        class="caption-input"
+        placeholder="Write something about your post...">
+
+        <button class="publish-btn" onclick="publishPost()">
+            Publish Post
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* LIKE */
+
+function toggleLike(button) {
+
+    const count = button.querySelector("span");
+
+    let number = Number(count.textContent);
+
+    if (button.classList.contains("liked")) {
+        button.classList.remove("liked");
+        button.firstChild.textContent = "♡ ";
+        count.textContent = number - 1;
+    } else {
+        button.classList.add("liked");
+        button.firstChild.textContent = "♥ ";
+        count.textContent = number + 1;
+    }
+}
+
+
+/* SAVE */
+
+function toggleSave(button) {
+
+    const saved = button.classList.toggle("saved");
+
+    button.textContent = saved ? "Saved ✓" : "Save";
+
+}
+
+
+/* CATEGORY FILTER */
+
+const categoryButtons =
+document.querySelectorAll(".category");
+
+const posts =
+document.querySelectorAll(".post");
+
+function filterPosts(category) {
+
+    let visible = 0;
+
+    posts.forEach(post => {
+
+        const match =
+        category === "All" ||
+        post.dataset.category === category;
+
+        post.style.display = match ? "" : "none";
+
+        if (match) visible++;
+
+    });
+
+    document.getElementById("empty").style.display =
+    visible ? "none" : "block";
+
+}
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        categoryButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        filterPosts(button.dataset.category);
+
+    });
+
+});
+
+
+/* SEARCH */
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener("input", () => {
+
+    const value = searchInput.value.toLowerCase();
+
+    let visible = 0;
+
+    posts.forEach(post => {
+
+        const text =
+        post.textContent.toLowerCase();
+
+        const match = text.includes(value);
+
+        post.style.display = match ? "" : "none";
+
+        if (match) visible++;
+
+    });
+
+    categoryButtons.forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    document.getElementById("empty").style.display =
+    visible ? "none" : "block";
+
+});
+
+
+/* MODAL */
+
+const modal =
+document.getElementById("createModal");
+
+function openModal() {
+    modal.classList.add("show");
+}
+
+function closeModal() {
+    modal.classList.remove("show");
+}
+
+modal.addEventListener("click", event => {
+
+    if (event.target === modal) closeModal();
+
+});
+
+
+/* IMAGE PREVIEW */
+
+let selectedImage = null;
+
+document.getElementById("imageInput")
+.addEventListener("change", event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    if (selectedImage) {
+        URL.revokeObjectURL(selectedImage);
+    }
+
+    selectedImage = URL.createObjectURL(file);
+
+    const preview = document.getElementById("preview");
+
+    preview.src = selectedImage;
+    preview.style.display = "block";
+
+});
+
+
+/* PUBLISH POST */
+
+function publishPost() {
+
+    const caption =
+    document.getElementById("caption").value.trim();
+
+    if (!selectedImage) {
+        alert("Please upload an image first.");
+        return;
+    }
+
+    const post = document.createElement("article");
+
+    post.className = "post";
+    post.dataset.category = "Art";
+
+    const image = document.createElement("img");
+    image.src = selectedImage;
+    image.alt = caption || "New creative post";
+
+    const imageBox = document.createElement("div");
+    imageBox.className = "post-image";
+
+    const save = document.createElement("button");
+    save.className = "save-btn";
+    save.textContent = "Save";
+    save.onclick = () => toggleSave(save);
+
+    imageBox.append(image, save);
+
+    const details = document.createElement("div");
+    details.className = "post-details";
+
+    const title = document.createElement("h3");
+    title.className = "post-title";
+    title.textContent = caption || "My new creation";
+
+    const user = document.createElement("div");
+    user.className = "post-user";
+    user.textContent = "You";
+
+    details.append(title, user);
+    post.append(imageBox, details);
+
+    document.getElementById("feed")
+    .prepend(post);
+
+    categoryButtons.forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    categoryButtons[0].classList.add("active");
+
+    filterPosts("All");
+
+    document.getElementById("caption").value = "";
+    document.getElementById("imageInput").value = "";
+
+    closeModal();
+
+    alert("Your post has been published!");
+
+}
+
+
+/* SIDEBAR ACTIVE STATE */
+
+document.querySelectorAll(".sidebar .nav-link")
+.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        if (link.classList.contains("create-link")) return;
+
+        document.querySelectorAll(".sidebar .nav-link")
+        .forEach(item => item.classList.remove("active"));
+
+        link.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

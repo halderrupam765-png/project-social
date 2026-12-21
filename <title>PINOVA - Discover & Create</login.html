@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINOVA — Discover Your World</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #ed4774;
+    --pink-dark: #d93664;
+    --dark: #19151c;
+    --muted: #8e8791;
+    --border: #eee9ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px;
+    background:
+        radial-gradient(circle at 10% 15%, #ffe0e9 0, transparent 32%),
+        radial-gradient(circle at 90% 85%, #f5d9e5 0, transparent 30%),
+        #f8f6f8;
+}
+
+button, input {
+    font: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    background: white;
+    border: 1px solid #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 35px 100px #39203318;
+    animation: appear .7s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* LEFT PANEL */
+
+.visual {
+    position: relative;
+    overflow: hidden;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    background:
+        radial-gradient(circle at 80% 15%, #ff91ae 0, transparent 35%),
+        linear-gradient(145deg, #e94070, #9c2458);
+}
+
+.visual::before,
+.visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.visual::before {
+    width: 450px;
+    height: 450px;
+    right: -210px;
+    top: 100px;
+}
+
+.visual::after {
+    width: 330px;
+    height: 330px;
+    right: -150px;
+    top: 160px;
+}
+
+.brand {
+    position: relative;
+    z-index: 2;
+    font-family: Outfit, sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.brand span {
+    color: #ffd5e0;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+}
+
+.visual-content .tag {
+    display: inline-block;
+    padding: 8px 13px;
+    border: 1px solid #ffffff50;
+    border-radius: 30px;
+    background: #ffffff15;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.visual-content h1 {
+    font-family: Outfit, sans-serif;
+    font-size: clamp(42px, 5vw, 61px);
+    line-height: 1.05;
+    letter-spacing: -2.8px;
+    margin-bottom: 20px;
+}
+
+.visual-content p {
+    max-width: 340px;
+    color: #ffe4ec;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.art-card {
+    margin-top: 35px;
+    width: 100%;
+    max-width: 350px;
+    height: 135px;
+    border: 1px solid #ffffff45;
+    border-radius: 18px;
+    background: #ffffff17;
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 18px;
+}
+
+.art-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #ffffff25;
+    font-size: 36px;
+}
+
+.art-text strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.art-text small {
+    color: #ffe3eb;
+    font-size: 11px;
+}
+
+.visual-footer {
+    position: relative;
+    z-index: 2;
+    color: #ffdae5;
+    font-size: 11px;
+}
+
+/* RIGHT PANEL */
+
+.form-panel {
+    padding: 65px 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.top-note {
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.top-note a {
+    color: var(--pink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.heading h2 {
+    font-family: Outfit, sans-serif;
+    font-size: 34px;
+    letter-spacing: -1.5px;
+    color: var(--dark);
+}
+
+.heading p {
+    margin-top: 9px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    background: #f5f2f4;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    background: transparent;
+    color: #89818b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.tabs button.active {
+    background: white;
+    color: var(--pink);
+    box-shadow: 0 3px 12px #2415250c;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #514b54;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 45px 0 14px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--dark);
+    font-size: 12px;
+    background: #fff;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px #ed477415;
+}
+
+.field input::placeholder {
+    color: #b7afb9;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: #918893;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.name-row {
+    display: none;
+}
+
+.name-row.show {
+    display: block;
+}
+
+.password-strength {
+    display: none;
+    margin-top: 9px;
+}
+
+.password-strength.show {
+    display: block;
+}
+
+.strength-track {
+    height: 4px;
+    background: #eee9ed;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    width: 0;
+    height: 100%;
+    background: var(--pink);
+    transition: .3s;
+}
+
+.strength-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2px 0 21px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #77717b;
+}
+
+.remember input {
+    accent-color: var(--pink);
+}
+
+.form-options a {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.submit {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(100deg, #ed4774, #db3269);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #ed47742b;
+    transition: .25s;
+}
+
+.submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px #ed477440;
+}
+
+.submit:active {
+    transform: scale(.99);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 24px 0;
+    color: #aaa2ac;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eee9ed;
+}
+
+.google {
+    width: 100%;
+    height: 47px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #48424b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.google:hover {
+    background: #faf7f9;
+    border-color: #d9cbd4;
+}
+
+.google b {
+    margin-right: 9px;
+    font-size: 15px;
+}
+
+.message {
+    min-height: 18px;
+    margin-top: 13px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--pink);
+}
+
+.terms {
+    margin-top: 22px;
+    text-align: center;
+    color: #aaa2ac;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.terms a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .container {
+        max-width: 510px;
+        grid-template-columns: 1fr;
+    }
+
+    .visual {
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    .visual-content {
+        margin-top: 40px;
+    }
+
+    .visual-content h1 {
+        font-size: 39px;
+    }
+
+    .visual-content p {
+        font-size: 12px;
+    }
+
+    .art-card,
+    .visual-footer {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 35px 28px;
+    }
+
+    .top-note {
+        display: none;
+    }
+}
+
+@media(max-width: 420px) {
+    body {
+        padding: 12px;
+    }
+
+    .form-panel {
+        padding: 30px 20px;
+    }
+
+    .visual-content h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="visual">
+        <div class="brand">PINOVA<span>.</span></div>
+
+        <div class="visual-content">
+            <span class="tag">YOUR CREATIVE SPACE</span>
+            <h1>Ideas Begin.<br>Worlds Open.</h1>
+            <p>
+                Explore inspiring ideas, collect your
+                favourites and share your creativity
+                with a community that inspires you.
+            </p>
+
+            <div class="art-card">
+                <div class="art-icon">✦</div>
+                <div class="art-text">
+                    <strong>Make Something Beautiful</strong>
+                    <small>Discover • Create • Inspire</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            © 2026 PINOVA. All rights reserved.
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="top-note">
+            New to PINOVA?
+            <a href="#" id="topSignup">Create account</a>
+        </div>
+
+        <div class="heading">
+            <h2 id="heading">Welcome back.</h2>
+            <p id="subtitle">
+                Enter your details to continue your creative journey.
+            </p>
+        </div>
+
+        <div class="tabs">
+            <button class="active" id="loginTab" type="button">Login</button>
+            <button id="signupTab" type="button">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+
+            <div class="field name-row" id="nameField">
+                <label for="name">FULL NAME</label>
+                <input id="name" type="text" placeholder="Enter your full name" autocomplete="name">
+            </div>
+
+            <div class="field">
+                <label for="email">EMAIL ADDRESS</label>
+                <input id="email" type="email" placeholder="name@example.com" required autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label for="password">PASSWORD</label>
+                <div class="input-wrap">
+                    <input id="password" type="password" placeholder="Enter your password" required minlength="8" autocomplete="current-password">
+                    <button class="toggle-password" id="togglePassword" type="button">SHOW</button>
+                </div>
+
+                <div class="password-strength" id="strength">
+                    <div class="strength-track">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <span class="strength-label" id="strengthLabel">Password strength</span>
+                </div>
+            </div>
+
+            <div class="form-options" id="loginOptions">
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember me
+                </label>
+                <a href="#" id="forgot">Forgot password?</a>
+            </div>
+
+            <button class="submit" id="submitBtn" type="submit">
+                Login to PINOVA →
+            </button>
+
+        </form>
+
+        <div class="divider">OR CONTINUE WITH</div>
+
+        <button class="google" id="googleBtn" type="button">
+            <b>G</b> Continue with Google
+        </button>
+
+        <p class="message" id="message" aria-live="polite"></p>
+
+        <p class="terms">
+            By continuing, you agree to our
+            <a href="#">Terms of Service</a> and
+            <a href="#">Privacy Policy</a>.
+        </p>
+
+    </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "login";
+
+function switchTab(type) {
+    mode = type;
+    const signup = type === "signup";
+
+    $("heading").textContent = signup ? "Create account." : "Welcome back.";
+
+    $("subtitle").textContent = signup
+        ? "Join PINOVA and start your creative journey."
+        : "Enter your details to continue your creative journey.";
+
+    $("nameField").classList.toggle("show", signup);
+    $("name").required = signup;
+
+    $("loginTab").classList.toggle("active", !signup);
+    $("signupTab").classList.toggle("active", signup);
+
+    $("loginOptions").style.display = signup ? "none" : "flex";
+    $("strength").classList.toggle("show", signup);
+
+    $("submitBtn").textContent = signup
+        ? "Create My Account →"
+        : "Login to PINOVA →";
+
+    $("password").autocomplete = signup ? "new-password" : "current-password";
+    $("message").textContent = "";
+}
+
+$("loginTab").addEventListener("click", () => switchTab("login"));
+$("signupTab").addEventListener("click", () => switchTab("signup"));
+
+$("topSignup").addEventListener("click", event => {
+    event.preventDefault();
+    switchTab("signup");
+});
+
+$("togglePassword").addEventListener("click", () => {
+    const input = $("password");
+    const visible = input.type === "text";
+
+    input.type = visible ? "password" : "text";
+    $("togglePassword").textContent = visible ? "SHOW" : "HIDE";
+});
+
+$("password").addEventListener("input", () => {
+    const value = $("password").value;
+    let score = 0;
+
+    if (value.length >= 8) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    const labels = ["Too short", "Weak", "Fair", "Good", "Strong"];
+    $("strengthFill").style.width = (score * 25) + "%";
+    $("strengthLabel").textContent = labels[score];
+});
+
+$("authForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!$("authForm").reportValidity()) return;
+
+    if (mode === "signup" && $("password").value.length < 8) {
+        $("message").textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    $("message").textContent = mode === "signup"
+        ? "Design ready! Real account creation needs a secure backend."
+        : "Design ready! Real login needs a secure backend.";
+});
+
+$("forgot").addEventListener("click", event => {
+    event.preventDefault();
+    $("message").textContent = "Password recovery will be added with the backend.";
+});
+
+$("googleBtn").addEventListener("click", () => {
+    $("message").textContent = "Google sign-in needs authentication setup.";
+});
+</script>
+
+</body>
+</html>
