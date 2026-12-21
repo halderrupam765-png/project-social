@@ -66,22 +66,26 @@
     const form = document.getElementById("loginForm");
     const msg = document.getElementById("msg");
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+      form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-      const res = typeof verifyLoginInput === "function"
-        ? verifyLoginInput(email, password)
-        : { ok: email.includes("@") && password.length >= 6, message: "Check email and password." };
+    const res = typeof verifyLoginInput === "function"
+      ? verifyLoginInput(email, password)
+      : { ok: email.includes("@") && password.length >= 6, message: "Check email and password." };
 
-      msg.textContent = res.message || (res.ok ? "Verified! Redirecting..." : "Invalid credentials.");
-      if (res.ok) {
-          localStorage.setItem("pinova_user_email", email);
-  localStorage.setItem("pinova_logged_in", "true");
-setTimeout(() => { window.location.href = "./index.html"; }, 600);
-      }
-    });
+    msg.textContent = res.message || (res.ok ? "Verified! Redirecting..." : "Invalid credentials.");
+    if (res.ok) {
+      localStorage.setItem("pinova_user_email", email);
+      localStorage.setItem("pinova_logged_in", "true");
+      localStorage.setItem("pinova_login_time", String(Date.now()));
+      setTimeout(() => { window.location.href = "./index.html"; }, 600);
+    }
+  });
+
+
+  
   </script>
 </body>
 </html>
