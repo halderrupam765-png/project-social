@@ -29,11 +29,14 @@
       display: flex; align-items: center; gap: 16px; justify-content: space-between;
     }
     .brand {
-      font-size: 20px; font-weight: 800; letter-spacing: 1px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-decoration: none;
-    }
+  font-size: 20px; font-weight: 800; letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
     .search-box {
       flex: 1; max-width: 440px;
       background: var(--surface); border: 1px solid var(--border);
@@ -144,6 +147,7 @@
     const posts = [
       { id: 1, title: "Neon Cyberpunk City Concept", author: "pinova.studio", initials: "PS", cat: "Art", likes: 128, bg: "linear-gradient(135deg, #0f2027, #2c5364, #ff4d6d)" },
       { id: 2, title: "Minimal Product Packaging Poster", author: "craft.lab", initials: "CL", cat: "Design", likes: 94, bg: "linear-gradient(135deg, #232526, #414345, #7b61ff)" },
-      { id: 3, title: "Cinematic Golden Hour Portrait", author: "lens.vibe", initials: "LV", cat: "Photography", likes: 215, bg: "linear-gradient(135deg, #f12711, #f5af19)" },
-      { id: 4, title: "Dark Mode Mobile App Dashboard", author: "ui.nova", initials: "UN", cat: "UI/UX", likes: 176, bg: "linear-gradient(135deg, #1a1a2e, #16213e, #0f3460)" },
-      { id: 5, title: "Abstract 3D Motion Frame", author: "render.x", initials: "RX", cat: "Motion", likes: 89, bg: "linear-gradient(135deg,
+        { id: 3, title: "Cinematic Golden Hour Portrait", author: "lens.vibe", initials: "LV", cat: "Photography", likes: 215, bg: "linear-gradient(135deg, #3a2318, #f59e0b)" },
+  { id: 4, title: "Dark Mode Mobile App Dashboard", author: "ui.nova", initials: "UN", cat: "UI/UX", likes: 176, bg: "linear-gradient(135deg, #112438, #06b6d4)" },
+  { id: 5, title: "Abstract 3D Motion Frame", author: "render.x", initials: "RX", cat: "Motion", likes: 89, bg: "linear-gradient(135deg, #2a1438, #ec4899)" }
+];
